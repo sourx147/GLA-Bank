@@ -76,14 +76,14 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-green-50 via-white to-emerald-50 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-[#F3F6F5] flex items-center justify-center p-4">
       <Card className="w-full max-w-md shadow-xl">
         <CardHeader className="space-y-1 text-center">
           <div className="mx-auto mb-4">
             <Logo size="lg" />
           </div>
-          <CardTitle className="text-2xl font-bold">Create Account</CardTitle>
-          <CardDescription>Join us to manage your finances</CardDescription>
+          <CardTitle className="text-2xl font-bold">Create demo account</CardTitle>
+          <CardDescription>Create your ORIKAI demo profile</CardDescription>
         </CardHeader>
         <form onSubmit={handleSubmit}>
           <CardContent className="space-y-4">
@@ -185,17 +185,17 @@ export default function RegisterPage() {
 
             <Button 
               type="submit" 
-              className="w-full bg-gradient-to-r from-green-700 to-emerald-600 hover:from-green-800 hover:to-emerald-700" 
+              className="w-full bg-[#147D75] hover:bg-[#10665F]" 
               disabled={loading || !isStrongPassword}
             >
-              {loading ? 'Creating Account...' : 'Create Account'}
+              {loading ? 'Creating profile...' : 'Create Account'}
             </Button>
           </CardContent>
         </form>
         <CardFooter className="flex flex-col space-y-2">
           <div className="text-sm text-center text-muted-foreground">
-            Already have an account?{' '}
-            <a href="/login" className="text-green-700 hover:underline font-medium">
+            Already registered?{' '}
+            <a href="/login" className="text-[#147D75] hover:underline font-medium">
               Sign in
             </a>
           </div>
