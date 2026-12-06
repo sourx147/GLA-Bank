@@ -7,73 +7,24 @@ interface LogoProps {
 }
 
 export default function Logo({ className, showText = true, size = 'md' }: LogoProps) {
-  const sizeClasses = {
-    sm: 'h-6 w-6',
-    md: 'h-8 w-8',
-    lg: 'h-12 w-12'
-  };
-
-  const textSizeClasses = {
-    sm: 'text-lg',
-    md: 'text-xl',
-    lg: 'text-2xl'
-  };
+  const sizes = { sm: 'h-7 w-7', md: 'h-9 w-9', lg: 'h-12 w-12' };
+  const textSizes = { sm: 'text-base', md: 'text-xl', lg: 'text-2xl' };
 
   return (
-    <div className={cn('flex items-center gap-2', className)}>
-      {/* Hexagonal Icon with Circuit Board Pattern */}
-      <div className={cn('relative', sizeClasses[size])}>
-        <svg
-          viewBox="0 0 100 100"
-          className={cn('w-full h-full', sizeClasses[size])}
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          {/* Main Hexagonal Shape */}
-          <path
-            d="M50 10 L85 30 L85 70 L50 90 L15 70 L15 30 Z"
-            fill="#166534"
-            className="dark:fill-[#166534]"
-          />
-          
-          {/* Circuit Board Pattern - Horizontal Lines */}
-          <line x1="20" y1="40" x2="80" y2="40" stroke="#22c55e" strokeWidth="1.5" opacity="0.6" />
-          <line x1="20" y1="50" x2="80" y2="50" stroke="#22c55e" strokeWidth="1.5" opacity="0.6" />
-          <line x1="20" y1="60" x2="80" y2="60" stroke="#22c55e" strokeWidth="1.5" opacity="0.6" />
-          
-          {/* Circuit Board Pattern - Vertical Lines */}
-          <line x1="35" y1="30" x2="35" y2="70" stroke="#22c55e" strokeWidth="1.5" opacity="0.4" />
-          <line x1="50" y1="30" x2="50" y2="70" stroke="#22c55e" strokeWidth="1.5" opacity="0.4" />
-          <line x1="65" y1="30" x2="65" y2="70" stroke="#22c55e" strokeWidth="1.5" opacity="0.4" />
-          
-          {/* Circuit Pads */}
-          <circle cx="35" cy="40" r="2" fill="#22c55e" opacity="0.8" />
-          <circle cx="50" cy="50" r="2" fill="#22c55e" opacity="0.8" />
-          <circle cx="65" cy="60" r="2" fill="#22c55e" opacity="0.8" />
-          
-          {/* Binary Code Overlay - Subtle */}
-          <text x="25" y="55" fontSize="6" fill="#22c55e" opacity="0.3" fontFamily="monospace">01</text>
-          <text x="55" y="65" fontSize="6" fill="#22c55e" opacity="0.3" fontFamily="monospace">10</text>
-          <text x="70" y="45" fontSize="6" fill="#22c55e" opacity="0.3" fontFamily="monospace">11</text>
+    <div className={cn('inline-flex items-center gap-2.5', className)}>
+      <div className={cn('relative grid place-items-center rounded-xl bg-[#102C3A] shadow-sm', sizes[size])}>
+        <svg viewBox="0 0 48 48" className="h-[78%] w-[78%]" fill="none" aria-hidden="true">
+          <path d="M8 31.5 23.8 7 40 31.5 24 41 8 31.5Z" stroke="#F2C879" strokeWidth="2.4" strokeLinejoin="round" />
+          <path d="M15 28.5 24 15l9 13.5-9 5.4-9-5.4Z" fill="#66D6C1" />
+          <path d="M24 15v18.9" stroke="#102C3A" strokeWidth="2" />
         </svg>
       </div>
-      
-      {/* Text Logo */}
       {showText && (
-        <div className={cn('flex items-baseline gap-1', textSizeClasses[size])}>
-          <span className="font-bold text-[#166534] dark:text-[#166534] relative">
-            GLA
-            {/* Subtle binary texture overlay */}
-            <span className="absolute inset-0 opacity-10 text-[#22c55e] font-mono text-[0.6em] leading-none">
-              01
-            </span>
-          </span>
-          <span className="font-semibold text-[#22c55e] dark:text-[#22c55e]">
-            Bank
-          </span>
-        </div>
+        <span className={cn('flex flex-col leading-none', textSizes[size])}>
+          <span className="font-extrabold tracking-[0.12em] text-[#102C3A]">ORIKAI</span>
+          <span className="mt-1 text-[0.43em] font-semibold tracking-[0.28em] text-[#147D75]">DIGITAL BANK</span>
+        </span>
       )}
     </div>
   );
 }
-
