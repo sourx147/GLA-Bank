@@ -40,7 +40,7 @@ export default function Sidebar() {
 
   const secondaryItems = [
     { icon: Sparkles, label: 'What’s New', description: 'Latest releases', action: () => navigate('/dashboard') },
-    { icon: Headphones, label: 'Support', description: '24/7 priority help', action: () => window.open('mailto:support@glabank.com') },
+    { icon: Headphones, label: 'Support', description: '24/7 priority help', action: () => window.open('mailto:support@orikai.demo') },
   ];
 
   const renderSidebarContent = (isCollapsed: boolean, showCollapseToggle = true) => (
@@ -52,20 +52,20 @@ export default function Sidebar() {
           </div>
         )}
         <div
-          className={`rounded-xl bg-gradient-to-r from-green-600/10 to-emerald-500/10 p-3 ${
+          className={`rounded-xl bg-gradient-to-r from-[#147D75]/10 to-[#66D6C1]/10 p-3 ${
             isCollapsed ? 'flex flex-col items-center text-center gap-2' : 'flex items-center gap-3 justify-between'
           }`}
         >
-          <div className="rounded-full bg-gradient-to-r from-green-700 to-emerald-500 p-2">
+          <div className="rounded-full bg-gradient-to-r from-[#102C3A] to-[#147D75] p-2">
             <User className="h-5 w-5 text-white" />
           </div>
           {!isCollapsed ? (
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-semibold truncate">{user?.name || 'GLA Bank user'}</p>
+              <p className="text-sm font-semibold truncate">{user?.name || 'ORIKAI demo user'}</p>
               <p className="text-xs text-muted-foreground truncate">{user?.email}</p>
             </div>
           ) : (
-            <p className="text-xs font-medium text-muted-foreground">{user?.name || 'GLA Bank user'}</p>
+            <p className="text-xs font-medium text-muted-foreground">{user?.name || 'ORIKAI demo user'}</p>
           )}
           <div className={isCollapsed ? '' : 'ml-2'}>
             <ThemeToggle />
