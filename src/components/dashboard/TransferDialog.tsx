@@ -63,8 +63,8 @@ export default function TransferDialog({ type, accountId, trigger }: TransferDia
       await sendMoney(fromAccount, toAccount, amountNum, description || 'Transfer');
       
       toast({
-        title: "Transfer Initiated",
-        description: `$${amountNum.toFixed(2)} transfer request submitted successfully`,
+        title: "Demo Transfer Submitted",
+        description: `K ${amountNum.toFixed(2)} transfer request submitted successfully`,
       });
       
       setOpen(false);
@@ -109,7 +109,7 @@ export default function TransferDialog({ type, accountId, trigger }: TransferDia
           transition={{ duration: 0.2 }}
         >
         <DialogHeader>
-          <DialogTitle>{type === 'send' ? 'Send Money' : 'Receive Money'}</DialogTitle>
+          <DialogTitle>{type === 'send' ? 'Send Demo Funds' : 'Request Demo Funds'}</DialogTitle>
           <DialogDescription>
             {type === 'send' ? 'Transfer money to another account' : 'Request money from another account'}
           </DialogDescription>
@@ -183,7 +183,7 @@ export default function TransferDialog({ type, accountId, trigger }: TransferDia
             </Button>
             <Button 
               type="submit" 
-              className="bg-gradient-to-r from-green-700 to-emerald-600"
+              className="bg-[#147D75] hover:bg-[#10665F]"
               disabled={loading}
             >
               {loading ? 'Processing...' : type === 'send' ? 'Send Money' : 'Request Money'}

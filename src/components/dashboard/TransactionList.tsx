@@ -19,10 +19,10 @@ interface Transaction {
 }
 
 const staticTransactions: Transaction[] = [
-  { id: 's1', date: '2024-01-15', description: 'Grocery Store', amount: -125.50, category: 'Food', type: 'debit' },
-  { id: 's2', date: '2024-01-14', description: 'Salary Deposit', amount: 3500.00, category: 'Income', type: 'credit' },
-  { id: 's3', date: '2024-01-13', description: 'Electric Bill', amount: -89.99, category: 'Utilities', type: 'debit' },
-  { id: 's4', date: '2024-01-12', description: 'Online Shopping', amount: -249.99, category: 'Shopping', type: 'debit' },
+  { id: 's1', date: '2024-01-15', description: 'Market purchase', amount: -125.50, category: 'Food', type: 'debit' },
+  { id: 's2', date: '2024-01-14', description: 'Demo income credit', amount: 3500.00, category: 'Income', type: 'credit' },
+  { id: 's3', date: '2024-01-13', description: 'Utility payment', amount: -89.99, category: 'Utilities', type: 'debit' },
+  { id: 's4', date: '2024-01-12', description: 'Online purchase', amount: -249.99, category: 'Shopping', type: 'debit' },
   { id: 's5', date: '2024-01-11', description: 'Restaurant', amount: -67.50, category: 'Food', type: 'debit' },
   { id: 's6', date: '2024-01-10', description: 'Gas Station', amount: -45.00, category: 'Transport', type: 'debit' },
   { id: 's7', date: '2024-01-09', description: 'Freelance Payment', amount: 850.00, category: 'Income', type: 'credit' },
@@ -112,9 +112,9 @@ export default function TransactionList() {
         <div className="flex flex-col gap-6">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div>
-              <CardTitle>Recent Transactions</CardTitle>
+              <CardTitle>Recent Demo Activity</CardTitle>
               <p className="text-sm text-muted-foreground">
-                Search, filter and monitor the latest account activity
+                Search and review sample or simulated account activity
               </p>
             </div>
             <div className="flex items-center gap-2">

@@ -5,225 +5,93 @@ import Sidebar from '@/components/dashboard/Sidebar';
 import AccountCard from '@/components/dashboard/AccountCard';
 import TransactionList from '@/components/dashboard/TransactionList';
 import TransferDialog from '@/components/dashboard/TransferDialog';
-import { Bell, CreditCard, ShieldCheck, Wallet, Clock, ArrowRightLeft } from 'lucide-react';
+import { ArrowRightLeft, ArrowUpRight, Bell, CreditCard, ShieldCheck, Wallet, Clock, Globe2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { useNavigate } from 'react-router-dom';
 import { formatCurrency } from '@/lib/utils';
-import Logo from '@/components/ui/Logo';
 import { motion } from 'framer-motion';
-import AnimatedNumber from '@/components/ui/AnimatedNumber';
 
 export default function DashboardPage() {
   const { user } = useAuth();
-  const { accounts, transactions } = useBank();
+  const { accounts, transactions, loading, error } = useBank();
   const navigate = useNavigate();
 
-  const totalBalance = useMemo(
-    () => accounts.reduce((sum, account) => sum + account.balance, 0),
-    [accounts]
-  );
-
-  const pendingTransactions = transactions.filter(t => t.status === 'pending');
-  const approvedTransfers = transactions.filter(t => t.status === 'approved');
+  const totalBalance = useMemo(() => accounts.reduce((sum, account) => sum + account.balance, 0), [accounts]);
+  const pendingTransactions = transactions.filter((t) => t.status === 'pending');
+  const completedTransactions = transactions.filter((t) => t.status === 'approved');
 
   return (
-    <div className="flex h-screen bg-background dark:bg-background">
+    <div className="flex min-h-screen bg-[#F3F6F5] text-[#102C3A]">
       <Sidebar />
-      
-      <div className="flex-1 flex flex-col overflow-hidden">
-        <header className="bg-card dark:bg-card border-b px-6 py-4">
-          <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-            <div className="flex items-center gap-4">
-              <Logo size="sm" showText={false} />
-              <div>
-                <p className="text-sm text-muted-foreground">Good day, {user?.name}</p>
-                <h1 className="text-2xl font-bold">Your personal banking hub</h1>
-                <p className="text-sm text-muted-foreground">Track balances, transfers, and alerts in one place.</p>
-              </div>
+      <div className="flex min-w-0 flex-1 flex-col">
+        <header className="border-b border-slate-200 bg-white px-5 py-5 sm:px-8">
+          <div className="mx-auto flex max-w-7xl flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#147D75]">ORIKAI / PERSONAL SPACE</p>
+              <h1 className="mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">Welcome{user?.name ? `, ${user.name.split(' ')[0]}` : ' back'}</h1>
+              <p className="mt-1 text-sm text-slate-500">Your demo overview, accounts and activity in one place.</p>
             </div>
             <div className="flex items-center gap-2">
-              <Button variant="outline" className="gap-2">
-                <Bell className="h-4 w-4" />
-                Notifications
-              </Button>
+              <Badge variant="outline" className="border-amber-300 bg-amber-50 px-3 py-1 text-amber-800">DEMO ENVIRONMENT</Badge>
+              <Button variant="outline" size="icon" aria-label="Notifications"><Bell className="h-4 w-4" /></Button>
             </div>
           </div>
         </header>
 
-        <main className="flex-1 overflow-y-auto p-6">
-          <motion.div 
-            className="max-w-7xl mx-auto space-y-8"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4 }}
-          >
-            <div className="grid gap-6 lg:grid-cols-[2fr,1fr]">
-              <motion.div
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.3, delay: 0.1 }}
-              >
-              <Card className="bg-gradient-to-br from-green-700 via-green-600 to-emerald-500 text-white border-none shadow-xl">
-                <CardHeader className="flex flex-col gap-1">
-                  <CardDescription className="text-white/70">Total Available Balance</CardDescription>
-                  <CardTitle className="text-4xl font-bold">
-                    <AnimatedNumber value={totalBalance} prefix="$" decimals={2} />
-                  </CardTitle>
-                  <p className="text-sm text-white/80">
-                    Across {accounts.length} account{accounts.length === 1 ? '' : 's'} · {pendingTransactions.length} transfer
-                    {pendingTransactions.length === 1 ? '' : 's'} pending
-                  </p>
+        <main className="flex-1 overflow-y-auto px-4 py-6 sm:px-8 sm:py-8">
+          <motion.div className="mx-auto max-w-7xl space-y-7" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
+            {error && <div className="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-700">{error}</div>}
+            <section className="grid gap-5 xl:grid-cols-[1.55fr_0.85fr]">
+              <Card className="relative overflow-hidden rounded-3xl border-0 bg-[#102C3A] text-white shadow-xl">
+                <div className="pointer-events-none absolute -right-20 -top-28 h-80 w-80 rounded-full border border-white/10" />
+                <div className="pointer-events-none absolute -right-5 -top-14 h-56 w-56 rounded-full border border-[#66D6C1]/20" />
+                <CardHeader className="relative pb-2">
+                  <CardDescription className="text-xs font-semibold uppercase tracking-[0.18em] text-[#A5DCD1]">Total demo balance · Papua New Guinea Kina</CardDescription>
+                  <CardTitle className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">{formatCurrency(totalBalance)}</CardTitle>
+                  <p className="pt-2 text-sm text-white/60">{accounts.length} account{accounts.length === 1 ? '' : 's'} connected to this demo profile</p>
                 </CardHeader>
-                <CardContent className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-                  <div className="space-y-2">
-                    <p className="text-xs uppercase tracking-wide text-white/70">Quick forecast</p>
-                    <p className="text-lg font-medium">You are on track to reach your savings goal this month.</p>
-                  </div>
-                  <div className="flex flex-col gap-2 sm:flex-row">
-                    <TransferDialog
-                      type="send"
-                      trigger={
-                        <Button className="bg-white text-green-700 hover:bg-white/90 gap-2">
-                          <ArrowRightLeft className="h-4 w-4" />
-                          Quick transfer
-                        </Button>
-                      }
-                    />
-                    <TransferDialog
-                      type="receive"
-                      trigger={
-                        <Button variant="outline" className="text-white border-white/40 hover:bg-white/10 gap-2">
-                          <Wallet className="h-4 w-4" />
-                          Request funds
-                        </Button>
-                      }
-                    />
-                  </div>
+                <CardContent className="relative flex flex-wrap gap-3 pt-5">
+                  <TransferDialog type="send" trigger={<Button disabled={accounts.length < 2} className="rounded-xl bg-[#66D6C1] text-[#102C3A] hover:bg-[#8BE2D1]"><ArrowRightLeft className="mr-2 h-4 w-4" /> Make a transfer</Button>} />
+                  <Button variant="outline" onClick={() => navigate('/accounts')} className="rounded-xl border-white/25 bg-white/5 text-white hover:bg-white/10"><Wallet className="mr-2 h-4 w-4" /> View accounts</Button>
                 </CardContent>
               </Card>
-              </motion.div>
 
-              <motion.div
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.3, delay: 0.2 }}
-              >
-              <Card>
+              <Card className="rounded-3xl border-slate-200/80 shadow-sm">
                 <CardHeader>
-                  <CardTitle className="flex items-center gap-2 text-base">
-                    <ShieldCheck className="h-4 w-4 text-emerald-600" />
-                    Security center
-                  </CardTitle>
-                  <CardDescription>Stay protected with real-time alerts.</CardDescription>
+                  <div className="flex items-center justify-between"><CardTitle className="text-base">Your demo snapshot</CardTitle><ShieldCheck className="h-5 w-5 text-[#147D75]" /></div>
+                  <CardDescription>Live figures from this prototype environment.</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-4">
-                  <div className="flex items-start gap-3">
-                    <Badge variant="secondary">2FA</Badge>
-                    <div>
-                      <p className="font-medium text-sm">Two-factor authentication enabled</p>
-                      <p className="text-xs text-muted-foreground">Change devices or recovery options anytime.</p>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <Badge variant="outline">Alerts</Badge>
-                    <div>
-                      <p className="font-medium text-sm">3 unread security alerts</p>
-                      <p className="text-xs text-muted-foreground">Last unusual sign-in 2 days ago from Canada.</p>
-                    </div>
-                  </div>
-                  <Button variant="outline" className="w-full">
-                    Review security tips
-                  </Button>
+                  <div className="flex items-center justify-between"><span className="text-sm text-slate-500">Available accounts</span><strong>{accounts.length}</strong></div>
+                  <div className="h-px bg-slate-100" />
+                  <div className="flex items-center justify-between"><span className="text-sm text-slate-500">Completed demo transfers</span><strong>{completedTransactions.length}</strong></div>
+                  <div className="h-px bg-slate-100" />
+                  <div className="flex items-center justify-between"><span className="text-sm text-slate-500">Pending requests</span><strong className="text-amber-600">{pendingTransactions.length}</strong></div>
+                  <div className="rounded-xl bg-[#EAF4F1] p-3 text-xs leading-5 text-[#37665E]"><Globe2 className="mr-1 inline h-4 w-4" /> Built as a learning concept for Papua New Guinea and the Pacific.</div>
                 </CardContent>
               </Card>
-              </motion.div>
-            </div>
+            </section>
 
-            <motion.div 
-              className="grid grid-cols-1 md:grid-cols-3 gap-4"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: 0.3 }}
-            >
-              <Card>
-                <CardHeader className="flex flex-row items-center justify-between pb-2">
-                  <CardTitle className="text-sm font-medium">Active accounts</CardTitle>
-                  <CreditCard className="h-4 w-4 text-green-700" />
-                </CardHeader>
-                <CardContent>
-                  <div className="text-2xl font-bold">{accounts.length}</div>
-                  <p className="text-xs text-muted-foreground mt-1">Checking, savings, and credit</p>
-                </CardContent>
-              </Card>
-              <Card>
-                <CardHeader className="flex flex-row items-center justify-between pb-2">
-                  <CardTitle className="text-sm font-medium">Approved transfers</CardTitle>
-                  <Wallet className="h-4 w-4 text-emerald-600" />
-                </CardHeader>
-                <CardContent>
-                  <div className="text-2xl font-bold">{approvedTransfers.length}</div>
-                  <p className="text-xs text-muted-foreground mt-1">All-time completed transfers</p>
-                </CardContent>
-              </Card>
-              <Card>
-                <CardHeader className="flex flex-row items-center justify-between pb-2">
-                  <CardTitle className="text-sm font-medium">Pending approvals</CardTitle>
-                  <Clock className="h-4 w-4 text-amber-600" />
-                </CardHeader>
-                <CardContent>
-                  <div className="text-2xl font-bold">{pendingTransactions.length}</div>
-                  <p className="text-xs text-muted-foreground mt-1">Awaiting admin review</p>
-                </CardContent>
-              </Card>
-            </motion.div>
+            <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+              <Card className="rounded-2xl border-slate-200/80 shadow-sm"><CardContent className="flex items-center gap-4 p-5"><div className="rounded-xl bg-[#E5F2EF] p-3 text-[#147D75]"><CreditCard className="h-5 w-5" /></div><div><p className="text-sm text-slate-500">My accounts</p><p className="text-2xl font-semibold">{accounts.length}</p></div></CardContent></Card>
+              <Card className="rounded-2xl border-slate-200/80 shadow-sm"><CardContent className="flex items-center gap-4 p-5"><div className="rounded-xl bg-sky-50 p-3 text-sky-700"><ArrowUpRight className="h-5 w-5" /></div><div><p className="text-sm text-slate-500">Completed activity</p><p className="text-2xl font-semibold">{completedTransactions.length}</p></div></CardContent></Card>
+              <Card className="rounded-2xl border-slate-200/80 shadow-sm"><CardContent className="flex items-center gap-4 p-5"><div className="rounded-xl bg-amber-50 p-3 text-amber-700"><Clock className="h-5 w-5" /></div><div><p className="text-sm text-slate-500">Awaiting review</p><p className="text-2xl font-semibold">{pendingTransactions.length}</p></div></CardContent></Card>
+            </section>
 
-            <motion.div 
-              className="grid grid-cols-1 md:grid-cols-2 gap-6"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: 0.4 }}
-            >
-              <Card>
-                <CardHeader>
-                  <CardTitle>Cash accounts</CardTitle>
-                  <CardDescription>Balances across your primary accounts</CardDescription>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  {accounts.slice(0, 3).map((account) => (
-                    <div key={account.id} className="flex items-center justify-between rounded-lg border p-3">
-                      <div>
-                        <p className="font-medium">{account.name}</p>
-                        <p className="text-xs text-muted-foreground">{account.accountNumber}</p>
-                      </div>
-                      <p className="font-semibold">{formatCurrency(account.balance)}</p>
-                    </div>
-                  ))}
-                  <Button variant="ghost" className="w-full" onClick={() => navigate('/accounts')}>
-                    View all accounts
-                  </Button>
+            <section className="grid gap-6 xl:grid-cols-[1fr_1fr]">
+              <Card className="rounded-2xl border-slate-200/80 shadow-sm">
+                <CardHeader className="flex flex-row items-center justify-between"><div><CardTitle>My accounts</CardTitle><CardDescription>Balances shown in PGK (Kina).</CardDescription></div><Button variant="ghost" size="sm" onClick={() => navigate('/accounts')}>See all</Button></CardHeader>
+                <CardContent className="space-y-3">
+                  {loading ? <p className="py-6 text-center text-sm text-slate-400">Loading demo accounts…</p> : accounts.length ? accounts.slice(0, 4).map((account) => <div key={account.id || account._id} className="flex items-center justify-between rounded-xl border border-slate-100 p-4"><div><p className="font-medium">{account.name}</p><p className="mt-1 text-xs text-slate-400">{account.accountNumber}</p></div><p className="font-semibold">{formatCurrency(account.balance)}</p></div>) : <div className="rounded-xl border border-dashed border-slate-200 px-4 py-8 text-center"><Wallet className="mx-auto h-7 w-7 text-slate-300" /><p className="mt-3 font-medium">No demo accounts yet</p><p className="mt-1 text-sm text-slate-500">Create an account in the Accounts section to populate this overview.</p><Button className="mt-4 bg-[#147D75] hover:bg-[#10665F]" onClick={() => navigate('/accounts')}>Explore accounts</Button></div>}
                 </CardContent>
               </Card>
-            </motion.div>
-
-            <motion.div 
-              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: 0.5 }}
-            >
-              {accounts.map((account) => (
-                <AccountCard 
-                  key={account.id}
-                  title={account.name} 
-                  balance={account.balance} 
-                  change={2.5} 
-                  type={account.type} 
-                />
-              ))}
-            </motion.div>
-
+              <div className="space-y-4">
+                <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-1">{accounts.slice(0, 2).map((account) => <AccountCard key={account.id || account._id} title={account.name} balance={account.balance} change={0} type={account.type} />)}</div>
+                <Card className="rounded-2xl border-slate-200/80 bg-white shadow-sm"><CardContent className="flex items-center gap-3 p-5"><div className="rounded-xl bg-[#EAF4F1] p-3 text-[#147D75]"><ShieldCheck className="h-5 w-5" /></div><div><p className="font-medium">Prototype safety notice</p><p className="mt-1 text-xs leading-5 text-slate-500">Use test credentials and simulated information only. No real funds or regulated banking services are provided.</p></div></CardContent></Card>
+              </div>
+            </section>
             <TransactionList />
           </motion.div>
         </main>
