@@ -60,7 +60,7 @@ export default function LoginPage() {
             <form onSubmit={handleSubmit} className="mt-9 space-y-5">
               {error && <Alert variant="destructive"><AlertDescription>{error}</AlertDescription></Alert>}
               <div className="space-y-2">
-                <Label htmlFor="email" className="text-sm font-medium text-[#243E48]">Email address</Label>
+                <Label htmlFor="email" className="text-sm font-medium text-[#243E48]">Adresse e-mail</Label>
                 <div className="relative">
                   <Mail className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
                   <Input id="email" type="email" autoComplete="email" placeholder="name@example.com" value={email} onChange={(e) => setEmail(e.target.value)} className="h-12 rounded-xl border-slate-200 bg-slate-50 pl-11 focus-visible:ring-[#F07818]" required />
@@ -70,7 +70,7 @@ export default function LoginPage() {
                 <div className="flex items-center justify-between"><Label htmlFor="password" className="text-sm font-medium text-[#243E48]">Mot de passe</Label><a href="/forgot-password" className="text-xs font-semibold text-[#F07818] hover:underline">Mot de passe oublié ?</a></div>
                 <div className="relative">
                   <Lock className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-                  <Input id="password" type={showPassword ? 'text' : 'password'} autoComplete="current-password" placeholder="Enter your password" value={password} onChange={(e) => setPassword(e.target.value)} className="h-12 rounded-xl border-slate-200 bg-slate-50 pl-11 pr-12 focus-visible:ring-[#F07818]" required />
+                  <Input id="password" type={showPassword ? 'text' : 'password'} autoComplete="current-password" placeholder="Saisissez votre mot de passe" value={password} onChange={(e) => setPassword(e.target.value)} className="h-12 rounded-xl border-slate-200 bg-slate-50 pl-11 pr-12 focus-visible:ring-[#F07818]" required />
                   <button type="button" onClick={() => setShowPassword(!showPassword)} aria-label={showPassword ? 'Hide password' : 'Show password'} className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#F07818]">{showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}</button>
                 </div>
               </div>
@@ -79,9 +79,9 @@ export default function LoginPage() {
               </Button>
             </form>
 
-            <p className="mt-7 text-center text-sm text-slate-500">Vous découvrez ORIKAI ? <a href="/register" className="font-semibold text-[#F07818] hover:underline">Create a ORIKAI account</a></p>
+            <p className="mt-7 text-center text-sm text-slate-500">Vous découvrez ORIKAI ? <a href="/register" className="font-semibold text-[#F07818] hover:underline">Devenir client</a></p>
             <div className="mt-10 rounded-xl border border-amber-200 bg-amber-50 p-4 text-xs leading-5 text-amber-900">
-              <strong>Learning prototype only.</strong> ORIKAI is a software demonstration, not a licensed bank. Do not enter real banking credentials or use real funds.
+              <strong>Information importante.</strong> ORIKAI est une interface logicielle en développement et ne constitue pas une banque agréée. N’utilisez pas d’identifiants bancaires réels ni de fonds réels.
             </div>
           </div>
         </section>
