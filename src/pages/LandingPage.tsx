@@ -36,9 +36,15 @@ const pngSlides = [
 export default function LandingPage() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState<string | null>(null);
-  const [activeSlide, setActiveSlide] = useState(0);\n  const [showTop, setShowTop] = useState(false);
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [showTop, setShowTop] = useState(false);
 
-  useEffect(() => {\n    const timer = window.setInterval(() => setActiveSlide((current) => (current + 1) % pngSlides.length), 6500);\n    const onScroll = () => setShowTop(window.scrollY > 420);\n    window.addEventListener('scroll', onScroll, { passive: true });\n    return () => { window.clearInterval(timer); window.removeEventListener('scroll', onScroll); };\n  }, []);
+  useEffect(() => {
+    const timer = window.setInterval(() => setActiveSlide((current) => (current + 1) % pngSlides.length), 6500);
+    const onScroll = () => setShowTop(window.scrollY > 420);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => { window.clearInterval(timer); window.removeEventListener('scroll', onScroll); };
+  }, []);
 
   const changeSlide = (direction: number) => {
     setActiveSlide((current) => (current + direction + pngSlides.length) % pngSlides.length);
@@ -164,7 +170,7 @@ export default function LandingPage() {
         </div>
         <div className="border-t border-white/10"><div className="mx-auto max-w-[1240px] px-5 py-7 sm:px-8"><p className="text-xs leading-6 text-white/55">Un crédit vous engage et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager. Toute simulation ou information tarifaire est indicative et ne constitue pas un engagement contractuel.</p><p className="mt-4 text-xs leading-6 text-white/40">ORIKAI est un projet logiciel en développement et ne constitue pas une banque agréée. Aucun dépôt, paiement ou service bancaire réel n’est proposé par cette interface.</p><div className="mt-5 flex flex-col gap-2 text-xs text-white/45 sm:flex-row sm:items-center sm:justify-between"><span>© 2026 ORIKAI. Tous droits réservés.</span><span>Conditions d’utilisation · Confidentialité · Sécurité</span></div></div></div>
       </footer>
-      {showTop && <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label="Retour en haut" className="fixed bottom-6 right-6 z-50 grid h-12 w-12 place-items-center rounded-full bg-[#f07818] text-black shadow-xl transition hover:bg-[#ff922e]"><ArrowUp className="h-5 w-5"/></button>
+      {showTop && <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label="Retour en haut" className="fixed bottom-6 right-6 z-50 grid h-12 w-12 place-items-center rounded-full bg-[#f07818] text-black shadow-xl transition hover:bg-[#ff922e]"><ArrowUp className="h-5 w-5"/></button>}
     </main>
   );
 }
