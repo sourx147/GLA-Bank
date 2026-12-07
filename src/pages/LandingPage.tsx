@@ -115,7 +115,7 @@ export default function LandingPage() {
 
       <section id="cards" className="bg-[#edf3f2]">
         <div className="mx-auto grid max-w-[1240px] items-center gap-12 px-5 py-20 sm:px-8 lg:grid-cols-2 lg:py-24">
-          <div className="relative min-h-[330px] overflow-hidden bg-[url('https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1200&q=85')] bg-cover bg-center"><div className="absolute inset-0 bg-[#102b43]/20"/></div>
+          <div className="relative min-h-[330px] overflow-hidden bg-[url('https://papuanewguinea.travel/wp-content/uploads/2023/10/png_provinces_milnebay1-688x332.webp')] bg-cover bg-center"><div className="absolute inset-0 bg-[#102b43]/20"/></div>
           <div><p className="text-xs font-bold uppercase tracking-[.22em] text-[#087f79]">Cards & payments</p><h2 className="mt-4 font-serif text-4xl leading-tight text-[#17364e]">Payments designed around everyday life.</h2><p className="mt-5 text-base leading-7 text-slate-600">Find clear information about payment options, card services and digital payment experiences. Product availability, fees and eligibility will be published with the applicable terms.</p><a href="#support" className="mt-8 inline-flex items-center border-b border-[#c6a45e] pb-2 text-sm font-bold text-[#17364e]">Explore payment services <ArrowRight className="ml-3 h-4 w-4"/></a></div>
         </div>
       </section>
@@ -135,7 +135,7 @@ export default function LandingPage() {
       <section id="about" className="bg-[#f5f7f8]">
         <div className="mx-auto grid max-w-[1240px] items-center gap-12 px-5 py-20 sm:px-8 lg:grid-cols-2">
           <div><p className="text-xs font-bold uppercase tracking-[.22em] text-[#087f79]">About ORIKAI</p><h2 className="mt-4 font-serif text-4xl leading-tight text-[#17364e]">Rooted in the Pacific. Looking ahead.</h2><p className="mt-5 text-base leading-7 text-slate-600">ORIKAI is focused on making financial services and digital banking easier to access across Papua New Guinea and the Pacific.</p><ul className="mt-7 space-y-3 text-sm text-slate-600">{['Clear product information','A responsive digital experience','Respect for customer privacy'].map(x=><li key={x}><CheckCircle2 className="mr-2 inline h-4 w-4 text-[#087f79]"/>{x}</li>)}</ul></div>
-          <div className="min-h-[340px] bg-[url('https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1200&q=85')] bg-cover bg-center"/>
+          <div className="min-h-[340px] bg-[url('https://papuanewguinea.travel/wp-content/uploads/2023/10/png_sepoe_gulf-province_lkirakar-688x332.webp')] bg-cover bg-center"/>
         </div>
       </section>
 
