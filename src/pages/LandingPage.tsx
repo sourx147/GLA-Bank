@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ChevronDown, Menu, X, ShieldCheck, Globe2, Smartphone, CreditCard, Landmark, Wallet, Headphones, LockKeyhole, ArrowUpRight, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, ChevronDown, Menu, X, ShieldCheck, Globe2, Smartphone, CreditCard, Landmark, Wallet, Headphones, LockKeyhole, ArrowUpRight, CheckCircle2, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import Logo from '@/components/ui/Logo';
 
@@ -18,19 +18,34 @@ const products = [
   { icon: Landmark, title: 'Personal financing', text: 'Discover financing information, eligibility and repayment principles.' },
 ];
 
-const pngInstitutions = [
-  'ANZ Banking Group (PNG) Limited',
-  'BSP Financial Group Limited',
-  'Credit Corporation Finance Limited (CreditBank PNG)',
-  'Kina Securities Limited (Kina Bank)',
-  'TISA Bank Limited',
-  'Westpac Bank (PNG) Limited',
-  'National Banking Corporation Limited',
+const bankingPartners = [
+  { name: 'BSP', fullName: 'BSP Financial Group Limited', mark: 'BSP' },
+  { name: 'KINA BANK', fullName: 'Kina Bank', mark: 'KINA' },
+  { name: 'ANZ', fullName: 'ANZ Papua New Guinea', mark: 'ANZ' },
+  { name: 'WESTPAC', fullName: 'Westpac Bank (PNG) Limited', mark: 'WESTPAC' },
+  { name: 'TISA BANK', fullName: 'TISA Bank Limited', mark: 'TISA' },
+];
+
+const pngSlides = [
+  { image: 'https://papuanewguinea.travel/wp-content/uploads/2023/10/DJI_0139_0-688x332.webp', eyebrow: 'PORT MORESBY · NATIONAL CAPITAL', title: 'A connected future for Papua New Guinea', copy: 'Banking experiences shaped around the people, enterprise and opportunities of PNG.' },
+  { image: 'https://papuanewguinea.travel/wp-content/uploads/2023/10/mast-banner-new-ireland-688x332.webp', eyebrow: 'NEW IRELAND · ISLAND REGION', title: 'Closer to the opportunities that matter', copy: 'A Pacific perspective, built around connection, progress and possibility.' },
+  { image: 'https://papuanewguinea.travel/wp-content/uploads/2023/10/png_hagen_culture-688x332.webp', eyebrow: 'WESTERN HIGHLANDS · CULTURE', title: 'Rooted in the strength of our communities', copy: 'Recognising the people, traditions and ambitions that make Papua New Guinea unique.' },
+  { image: 'https://papuanewguinea.travel/wp-content/uploads/2023/10/westnewbritain_kimbebay_diving_1-688x332.webp', eyebrow: 'WEST NEW BRITAIN · ISLANDS', title: 'One region. A world of possibility.', copy: 'Connecting local ambition with a wider Pacific outlook.' },
 ];
 
 export default function LandingPage() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState<string | null>(null);
+  const [activeSlide, setActiveSlide] = useState(0);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => setActiveSlide((current) => (current + 1) % pngSlides.length), 6500);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const changeSlide = (direction: number) => {
+    setActiveSlide((current) => (current + direction + pngSlides.length) % pngSlides.length);
+  };
 
   return (
     <main className="min-h-screen bg-white text-[#1c2936]">
@@ -48,7 +63,7 @@ export default function LandingPage() {
             {navigation.map((item) => item.children ? (
               <div key={item.label} className="relative" onMouseEnter={() => setOpenMenu(item.label)} onMouseLeave={() => setOpenMenu(null)}>
                 <button onClick={() => setOpenMenu(openMenu === item.label ? null : item.label)} className="flex items-center gap-1 py-3 text-[13px] font-semibold text-[#344454] hover:text-[#087f79]">{item.label}<ChevronDown className="h-3.5 w-3.5" /></button>
-                {openMenu === item.label && <div className="absolute left-0 top-full min-w-56 border-t-2 border-[#c9a45d] bg-white py-2 shadow-xl">{item.children.map((child) => <a key={child.href} href={child.href} onClick={() => setOpenMenu(null)} className="block px-5 py-3 text-sm text-slate-600 hover:bg-slate-50 hover:text-[#087f79]">{child.label}</a>)}</div>}
+                {openMenu === item.label && <div className="absolute left-0 top-full min-w-56 border-t-2 border-[#d5a342] bg-white py-2 shadow-xl">{item.children.map((child) => <a key={child.href} href={child.href} onClick={() => setOpenMenu(null)} className="block px-5 py-3 text-sm text-slate-600 hover:bg-slate-50 hover:text-[#087f79]">{child.label}</a>)}</div>}
               </div>
             ) : <a key={item.label} href={item.href} className="py-3 text-[13px] font-semibold text-[#344454] hover:text-[#087f79]">{item.label}</a>)}
           </nav>
@@ -61,25 +76,29 @@ export default function LandingPage() {
         {mobileOpen && <div className="border-t border-slate-200 bg-white px-5 py-4 lg:hidden">{navigation.map((item) => <div key={item.label} className="border-b border-slate-100 py-2">{item.children ? <><button className="flex w-full items-center justify-between py-2 text-left text-sm font-semibold" onClick={() => setOpenMenu(openMenu === item.label ? null : item.label)}>{item.label}<ChevronDown className="h-4 w-4" /></button>{openMenu === item.label && item.children.map((child) => <a key={child.href} href={child.href} onClick={() => setMobileOpen(false)} className="block py-2 pl-4 text-sm text-slate-500">{child.label}</a>)}</> : <a href={item.href} onClick={() => setMobileOpen(false)} className="block py-2 text-sm font-semibold">{item.label}</a>}</div>)}<Link to="/login" className="mt-4 block py-2 text-sm font-semibold text-[#087f79]">Sign in</Link></div>}
       </header>
 
-      <section id="home" className="relative isolate overflow-hidden bg-[#102b43]">
-        <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(10,34,54,.97)_0%,rgba(10,34,54,.86)_48%,rgba(10,34,54,.25)_100%),url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=2000&q=85')] bg-cover bg-center" />
-        <div className="mx-auto grid min-h-[590px] max-w-[1240px] items-center gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[1.08fr_.92fr]">
+      <section id="home" className="relative isolate min-h-[640px] overflow-hidden bg-[#102b43]">
+        {pngSlides.map((slide, index) => <div key={slide.image} aria-hidden={index !== activeSlide} className={`absolute inset-0 -z-10 bg-cover bg-center transition-opacity duration-1000 ${index === activeSlide ? 'opacity-100' : 'opacity-0'}`} style={{ backgroundImage: `linear-gradient(90deg,rgba(7,28,45,.94) 0%,rgba(7,28,45,.78) 48%,rgba(7,28,45,.20) 100%),url("${slide.image}")` }} />)}
+        <div className="mx-auto grid min-h-[640px] max-w-[1240px] items-center gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[1.08fr_.92fr]">
           <div className="max-w-2xl text-white">
-            <p className="mb-6 text-xs font-bold uppercase tracking-[.24em] text-[#d7b66f]">A digital experience for the Pacific</p>
-            <h1 className="font-serif text-5xl font-medium leading-[1.08] tracking-tight sm:text-6xl lg:text-[68px]">Banking forward.<br/><span className="text-[#e4c681]">Connected to you.</span></h1>
-            <p className="mt-7 max-w-xl text-base leading-8 text-white/80 sm:text-lg">Discover ORIKAI, a digital banking experience shaped around the ambitions, businesses and communities of Papua New Guinea and the wider Pacific.</p>
-            <div className="mt-9 flex flex-wrap gap-3"><a href="#banking"><Button className="h-12 rounded-sm bg-[#c6a45e] px-7 font-semibold text-[#102b43] hover:bg-[#d8b978]">Explore our services <ArrowRight className="ml-2 h-4 w-4" /></Button></a><Link to="/login"><Button variant="outline" className="h-12 rounded-sm border-white/60 bg-transparent px-7 text-white hover:bg-white/10">Online banking</Button></Link></div>
-            <div className="mt-12 flex flex-wrap gap-x-8 gap-y-3 text-xs text-white/65"><span><ShieldCheck className="mr-2 inline h-4 w-4 text-[#e4c681]"/>Security-minded design</span><span><Globe2 className="mr-2 inline h-4 w-4 text-[#e4c681]"/>Pacific perspective</span></div>
+            <p className="mb-6 text-xs font-bold uppercase tracking-[.24em] text-[#efc66e]">{pngSlides[activeSlide].eyebrow}</p>
+            <h1 className="font-serif text-5xl font-medium leading-[1.08] tracking-tight sm:text-6xl lg:text-[68px]">{pngSlides[activeSlide].title}</h1>
+            <p className="mt-7 max-w-xl text-base leading-8 text-white/85 sm:text-lg">{pngSlides[activeSlide].copy}</p>
+            <div className="mt-9 flex flex-wrap gap-3"><a href="#banking"><Button className="h-12 rounded-sm bg-[#d5a342] px-7 font-semibold text-[#102b43] hover:bg-[#e7b958]">Explore our services <ArrowRight className="ml-2 h-4 w-4" /></Button></a><Link to="/login"><Button variant="outline" className="h-12 rounded-sm border-white/60 bg-transparent px-7 text-white hover:bg-white/10">Online banking</Button></Link></div>
+            <div className="mt-12 flex flex-wrap gap-x-8 gap-y-3 text-xs text-white/75"><span><ShieldCheck className="mr-2 inline h-4 w-4 text-[#efc66e]"/>Security-minded banking</span><span><Globe2 className="mr-2 inline h-4 w-4 text-[#efc66e]"/>A Papua New Guinea perspective</span></div>
           </div>
           <div className="hidden lg:block">
-            <div className="ml-auto max-w-[390px] border border-white/25 bg-white/10 p-8 shadow-2xl backdrop-blur-sm">
-              <p className="text-xs font-semibold uppercase tracking-[.2em] text-[#e4c681]">ORIKAI financing</p>
-              <p className="mt-6 font-serif text-6xl text-white">2<span className="text-[#e4c681]">%</span></p>
+            <div className="ml-auto max-w-[390px] border border-white/30 bg-[#102b43]/65 p-8 shadow-2xl backdrop-blur-sm">
+              <p className="text-xs font-semibold uppercase tracking-[.2em] text-[#efc66e]">ORIKAI financing</p>
+              <p className="mt-6 font-serif text-6xl text-white">2<span className="text-[#efc66e]">%</span></p>
               <p className="mt-2 text-lg font-medium text-white">Indicative interest rate</p>
-              <p className="mt-4 border-t border-white/20 pt-4 text-sm leading-6 text-white/70">Explore the financing information and review the applicable terms, fees, eligibility and repayment conditions.</p>
-              <a href="#financing" className="mt-7 inline-flex items-center text-sm font-semibold text-[#e4c681] hover:text-white">Discover financing <ArrowRight className="ml-2 h-4 w-4"/></a>
+              <p className="mt-4 border-t border-white/20 pt-4 text-sm leading-6 text-white/75">Review the applicable rate period, fees, eligibility and repayment conditions in the relevant product terms.</p>
+              <a href="#financing" className="mt-7 inline-flex items-center text-sm font-semibold text-[#efc66e] hover:text-white">Discover financing <ArrowRight className="ml-2 h-4 w-4"/></a>
             </div>
           </div>
+        </div>
+        <div className="absolute bottom-7 left-0 right-0 mx-auto flex max-w-[1240px] items-center justify-between px-5 sm:px-8">
+          <div className="flex items-center gap-2">{pngSlides.map((slide,index)=><button key={slide.image} aria-label={`Show slide ${index+1}`} onClick={()=>setActiveSlide(index)} className={`h-1.5 rounded-full transition-all ${activeSlide===index?'w-10 bg-[#efc66e]':'w-5 bg-white/50 hover:bg-white'}`}/>)}</div>
+          <div className="flex gap-2"><button aria-label="Previous slide" onClick={()=>changeSlide(-1)} className="grid h-10 w-10 place-items-center border border-white/50 text-white hover:bg-white/15"><ChevronLeft className="h-5 w-5"/></button><button aria-label="Next slide" onClick={()=>changeSlide(1)} className="grid h-10 w-10 place-items-center border border-white/50 text-white hover:bg-white/15"><ChevronRight className="h-5 w-5"/></button></div>
         </div>
       </section>
 
@@ -115,15 +134,17 @@ export default function LandingPage() {
 
       <section id="about" className="bg-[#f5f7f8]">
         <div className="mx-auto grid max-w-[1240px] items-center gap-12 px-5 py-20 sm:px-8 lg:grid-cols-2">
-          <div><p className="text-xs font-bold uppercase tracking-[.22em] text-[#087f79]">About ORIKAI</p><h2 className="mt-4 font-serif text-4xl leading-tight text-[#17364e]">Rooted in the Pacific. Looking ahead.</h2><p className="mt-5 text-base leading-7 text-slate-600">ORIKAI is being developed around a simple ambition: make financial information and digital services easier to understand and access across Papua New Guinea and the Pacific.</p><ul className="mt-7 space-y-3 text-sm text-slate-600">{['Clear product information','A responsive digital experience','Respect for customer privacy'].map(x=><li key={x}><CheckCircle2 className="mr-2 inline h-4 w-4 text-[#087f79]"/>{x}</li>)}</ul></div>
+          <div><p className="text-xs font-bold uppercase tracking-[.22em] text-[#087f79]">About ORIKAI</p><h2 className="mt-4 font-serif text-4xl leading-tight text-[#17364e]">Rooted in the Pacific. Looking ahead.</h2><p className="mt-5 text-base leading-7 text-slate-600">ORIKAI is focused on making financial services and digital banking easier to access across Papua New Guinea and the Pacific.</p><ul className="mt-7 space-y-3 text-sm text-slate-600">{['Clear product information','A responsive digital experience','Respect for customer privacy'].map(x=><li key={x}><CheckCircle2 className="mr-2 inline h-4 w-4 text-[#087f79]"/>{x}</li>)}</ul></div>
           <div className="min-h-[340px] bg-[url('https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1200&q=85')] bg-cover bg-center"/>
         </div>
       </section>
 
-      <section id="network" className="mx-auto max-w-[1240px] px-5 py-20 sm:px-8">
-        <div className="max-w-3xl"><p className="text-xs font-bold uppercase tracking-[.22em] text-[#087f79]">Papua New Guinea</p><h2 className="mt-4 font-serif text-4xl leading-tight text-[#17364e]">The PNG banking landscape.</h2><p className="mt-5 text-sm leading-7 text-slate-500">The institutions below appear in the Bank of Papua New Guinea's published list of commercial banks as at 31 December 2025. They are shown for market context only and are not represented as ORIKAI partners or endorsers.</p></div>
-        <div className="mt-9 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{pngInstitutions.map((name)=> <div key={name} className="flex items-center gap-3 border border-slate-200 p-5"><Landmark className="h-5 w-5 shrink-0 text-[#087f79]"/><span className="text-sm font-semibold text-[#344454]">{name}</span></div>)}</div>
-        <p className="mt-5 text-xs text-slate-400">Official source: Bank of Papua New Guinea · Licensed Entities. Listing does not establish a commercial relationship with ORIKAI.</p>
+      <section id="network" className="bg-[#f3f6f6]">
+        <div className="mx-auto max-w-[1240px] px-5 py-20 sm:px-8">
+          <div className="mx-auto max-w-3xl text-center"><p className="text-xs font-bold uppercase tracking-[.22em] text-[#087f79]">Our banking network</p><h2 className="mt-4 font-serif text-4xl leading-tight text-[#17364e] sm:text-5xl">Strong relationships. Shared progress.</h2><p className="mt-5 text-sm leading-7 text-slate-600">ORIKAI is proud to work alongside established banking institutions in Papua New Guinea.</p></div>
+          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">{bankingPartners.map((partner,index)=><div key={partner.name} className="flex min-h-[150px] flex-col items-center justify-center border border-slate-200 bg-white px-5 py-7 text-center shadow-sm transition hover:-translate-y-1 hover:border-[#d5a342] hover:shadow-lg"><span className={`font-sans text-2xl font-black tracking-tight ${index===2?'text-[#0876c9]':index===3?'text-[#d51f35]':index===1?'text-[#087f79]':'text-[#17364e]'}`}>{partner.mark}</span><span className="mt-3 text-xs font-semibold leading-5 text-slate-600">{partner.fullName}</span></div>)}</div>
+          <p className="mt-6 text-center text-[11px] leading-5 text-slate-400">Partner names are displayed for identification. Each institution retains ownership of its respective name and trademark.</p>
+        </div>
       </section>
 
       <section id="digital" className="bg-[#edf3f2]">
@@ -139,7 +160,7 @@ export default function LandingPage() {
 
       <footer className="bg-[#0b2236] text-white">
         <div className="mx-auto grid max-w-[1240px] gap-10 px-5 py-14 sm:px-8 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
-          <div><Logo size="md"/><p className="mt-5 max-w-xs text-sm leading-7 text-white/60">ORIKAI DIGITAL BANK<br/>A digital banking experience for Papua New Guinea and the Pacific.</p></div>
+          <div><Logo size="md"/><p className="mt-5 max-w-xs text-sm leading-7 text-white/60">ORIKAI DIGITAL BANK<br/>Digital banking for Papua New Guinea and the Pacific.</p></div>
           <div><h3 className="text-sm font-bold text-[#e4c681]">Banking</h3><ul className="mt-5 space-y-3 text-sm text-white/65"><li><a href="#banking" className="hover:text-white">Our services</a></li><li><a href="#cards" className="hover:text-white">Cards & payments</a></li><li><a href="#financing" className="hover:text-white">Financing</a></li><li><Link to="/login" className="hover:text-white">Online banking</Link></li></ul></div>
           <div><h3 className="text-sm font-bold text-[#e4c681]">About ORIKAI</h3><ul className="mt-5 space-y-3 text-sm text-white/65"><li><a href="#about" className="hover:text-white">Who we are</a></li><li><a href="#network" className="hover:text-white">PNG banking landscape</a></li><li><a href="#support" className="hover:text-white">Contact & support</a></li></ul></div>
           <div><h3 className="text-sm font-bold text-[#e4c681]">Legal information</h3><ul className="mt-5 space-y-3 text-sm text-white/65"><li><Link to="/legal/terms" className="hover:text-white">Terms of use</Link></li><li><Link to="/legal/privacy" className="hover:text-white">Privacy policy</Link></li><li><Link to="/legal/cookies" className="hover:text-white">Cookie policy</Link></li><li><Link to="/legal/security" className="hover:text-white">Security & fraud</Link></li><li><Link to="/legal/disclaimer" className="hover:text-white">Important information</Link></li></ul></div>
