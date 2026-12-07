@@ -7,6 +7,7 @@ import LoginPage from "./pages/LoginPage";
 import LandingPage from "./pages/LandingPage";
 import LegalPage from "./pages/LegalPage";
 import RegisterPage from "./pages/RegisterPage";
+import InformationPage from "./pages/InformationPage";
 import DashboardPage from "./pages/DashboardPage";
 import AccountsPage from "./pages/AccountsPage";
 import AnalyticsPage from "./pages/AnalyticsPage";
@@ -37,6 +38,11 @@ function AppRoutes() {
   return <Routes>
     <Route path="/" element={<PublicRoute><LandingPage /></PublicRoute>} />
     <Route path="/legal/:slug" element={<LegalPage />} />
+    <Route path="/services" element={<InformationPage />} />
+    <Route path="/about" element={<InformationPage />} />
+    <Route path="/financing" element={<InformationPage />} />
+    <Route path="/contact" element={<InformationPage />} />
+    <Route path="/forgot-password" element={<InformationPage />} />
     <Route path="/login" element={<PublicRoute><LoginPage /></PublicRoute>} />
     <Route path="/register" element={<PublicRoute><RegisterPage /></PublicRoute>} />
     <Route path="/dashboard" element={<ProtectedRoute><DashboardPage /></ProtectedRoute>} />
