@@ -27,9 +27,9 @@ const pages: Record<string, { title: string; intro: string; sections: { heading:
     { heading: 'Report a concern', body: 'If you believe your information has been exposed, stop interacting with the suspicious message and contact the relevant service provider through a verified channel.' },
   ]},
   disclaimer: { title: 'Important information', intro: 'Please read this information before relying on any content published on the ORIKAI website.', sections: [
-    { heading: 'Regulatory status', body: 'Nothing on this website should be interpreted as confirmation that ORIKAI holds a banking, deposit-taking, lending, payment or other financial-services licence. Any regulated service may only be offered where the relevant authorisations and legal requirements have been satisfied.' },
+    { heading: 'Regulatory status', body: 'The ORIKAI website name and presentation do not, by themselves, establish the regulatory status of the operating entity. Banking, deposit-taking, lending, payment or other regulated services may only be offered where the relevant entity holds the required authorisations and satisfies applicable law.' },
     { heading: 'Indicative rate', body: 'Any displayed 2% rate is indicative only. The applicable rate period, fees, total cost of credit, eligibility, repayment schedule and other conditions must be stated in formal product documentation before a customer makes a decision.' },
-    { heading: 'No partnership implied', body: 'The mention of a bank, financial institution or regulator for market-information purposes does not imply sponsorship, affiliation, endorsement, account access or a partnership with ORIKAI.' },
+    { heading: 'Banking partners', body: 'ORIKAI identifies BSP Financial Group, Kina Bank, ANZ Papua New Guinea, Westpac Bank (PNG) and TISA Bank as banking partners. The precise scope of each relationship, services and permitted use of names or marks is governed by the relevant written agreement.' },
     { heading: 'Independent advice', body: 'Information on this website is general in nature and is not personal financial, legal or tax advice. Consider your circumstances and obtain independent advice where appropriate.' },
   ]},
 };
