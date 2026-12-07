@@ -8,7 +8,7 @@ const navigation = [
   { label: 'Home', href: '#home' },
   { label: 'Banking', children: [{ label: 'Everyday banking', href: '#banking' }, { label: 'Cards', href: '#cards' }, { label: 'Digital access', href: '#digital' }] },
   { label: 'Financing', children: [{ label: 'Personal financing', href: '#financing' }, { label: 'How it works', href: '#how-it-works' }] },
-  { label: 'About ORIKAI', children: [{ label: 'Our approach', href: '#about' }, { label: 'PNG banking landscape', href: '#network' }] },
+  { label: 'About ORIKAI', children: [{ label: 'Our approach', href: '#about' }, { label: 'Banking partners', href: '#network' }] },
   { label: 'Support', href: '#support' },
 ];
 
@@ -165,7 +165,7 @@ export default function LandingPage() {
           <div><h3 className="text-sm font-bold text-[#e4c681]">About ORIKAI</h3><ul className="mt-5 space-y-3 text-sm text-white/65"><li><a href="#about" className="hover:text-white">Who we are</a></li><li><a href="#network" className="hover:text-white">PNG banking landscape</a></li><li><a href="#support" className="hover:text-white">Contact & support</a></li></ul></div>
           <div><h3 className="text-sm font-bold text-[#e4c681]">Legal information</h3><ul className="mt-5 space-y-3 text-sm text-white/65"><li><Link to="/legal/terms" className="hover:text-white">Terms of use</Link></li><li><Link to="/legal/privacy" className="hover:text-white">Privacy policy</Link></li><li><Link to="/legal/cookies" className="hover:text-white">Cookie policy</Link></li><li><Link to="/legal/security" className="hover:text-white">Security & fraud</Link></li><li><Link to="/legal/disclaimer" className="hover:text-white">Important information</Link></li></ul></div>
         </div>
-        <div className="border-t border-white/10"><div className="mx-auto flex max-w-[1240px] flex-col gap-3 px-5 py-6 text-xs leading-6 text-white/45 sm:px-8 md:flex-row md:items-center md:justify-between"><span>© {new Date().getFullYear()} ORIKAI DIGITAL BANK. All rights reserved.</span><span>All financial services are subject to applicable laws, authorisations and product terms.</span></div></div>
+        <div className="border-t border-white/10"><div className="mx-auto flex max-w-[1240px] flex-col gap-3 px-5 py-6 text-xs leading-6 text-white/45 sm:px-8 md:flex-row md:items-center md:justify-between"><span>© {new Date().getFullYear()} ORIKAI DIGITAL BANK. All rights reserved.</span><span>All financial services are subject to applicable laws, authorisations and product terms.</span></div></div><div className="mx-auto max-w-[1240px] px-5 pb-5 text-[10px] leading-5 text-white/35 sm:px-8">Selected Papua New Guinea destination photography: Papua New Guinea Tourism Promotion Authority. Image-use permissions should be confirmed before public launch.</div>
       </footer>
     </main>
   );
